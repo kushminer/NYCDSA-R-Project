@@ -1,13 +1,42 @@
+################################################################################
+#                            COST METRICS ANALYSIS                             #
+################################################################################
+#
+# Purpose: Calculate and analyze cost efficiency metrics for A/B test
+#
+# This script performs the following:
+# 1. Calculates cost per action metrics (CPC, CPI, CPP)
+# 2. Creates daily time series plots for cost metrics
+# 3. Generates cumulative cost visualizations
+# 4. Performs statistical hypothesis testing (Wilcoxon Rank Sum Test)
+# 5. Conducts Monte Carlo simulations for win probability analysis
+#
+# Cost Metrics Calculated:
+# - Spend: Total advertising expenditure (USD)
+# - CPI (Cost per Impression): Spend / Impressions
+# - CPC (Cost per Click): Spend / Website Clicks
+# - CPP (Cost per Purchase): Spend / Purchases
+#
+# Additional metrics calculated but not used in dashboard:
+# - CPR (Cost per Reach), CPS (Cost per Search)
+# - CPV (Cost per View), CPA (Cost per Add to Cart)
+#
+# Statistical Methods:
+# - Wilcoxon Rank Sum Test (non-parametric hypothesis test)
+# - Monte Carlo Simulation (10,000 iterations for win probability)
+#
+# Data Source: combined_data from data_cleaning.R
+#
+################################################################################
 
+# Load cleaned data from data_cleaning.R
 source("data_cleaning.R")
 
-###########################################################################
+################################################################################
+#                       COST METRICS CALCULATIONS                              #
+################################################################################
 
-                              # Cost Metrics #
-
-###########################################################################
-
-# Daily Cost Metrics
+# Calculate daily cost metrics for each bidding strategy
 daily_cost_metrics <- combined_data %>%
   spread(variable, value) %>%
   mutate(CPI = `Spend (USD)` / Impressions,

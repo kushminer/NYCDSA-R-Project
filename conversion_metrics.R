@@ -1,14 +1,36 @@
+################################################################################
+#                         CONVERSION METRICS ANALYSIS                          #
+################################################################################
+#
+# Purpose: Calculate and visualize conversion rate metrics for A/B test
+#
+# This script performs the following:
+# 1. Calculates conversion rates (CTR, Purchase Rate, Cart Completion)
+# 2. Creates daily time series plots for conversion metrics
+# 3. Generates cumulative/win probability visualizations
+# 4. Performs statistical hypothesis testing (Wilcoxon Rank Sum Test)
+# 5. Conducts Monte Carlo simulations for win probability analysis
+#
+# Conversion Metrics Calculated:
+# - CTR_R (Clickthrough Rate): Website Clicks / Impressions
+# - PR_R (Purchase Rate): Purchases / Impressions
+# - PR_ATC (Cart Completion Rate): Purchases / Add to Cart
+#
+# Statistical Methods:
+# - Wilcoxon Rank Sum Test (non-parametric hypothesis test)
+# - Monte Carlo Simulation (10,000 iterations for win probability)
+#
+################################################################################
 
-
+# Load cleaned data from data_cleaning.R
 source("data_cleaning.R")
 
-###########################################################################
+################################################################################
+#                    CONVERSION RATE CALCULATIONS                              #
+################################################################################
 
-# Conversion Metrics #
-
-###########################################################################
-
-# 
+# Calculate daily conversion rates for each bidding strategy
+# Output: Data frame with Date, Group, and three conversion rate metrics
 conversion_rate_per_var <- combined_data %>%
   spread(variable, value) %>%
   mutate(CTR_R  = `Website Clicks` / Impressions,

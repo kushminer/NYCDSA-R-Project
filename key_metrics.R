@@ -1,19 +1,34 @@
+################################################################################
+#                            KEY METRICS ANALYSIS                              #
+################################################################################
+#
+# Purpose: Analyze and visualize core performance metrics for A/B test
+#
+# This script performs the following:
+# 1. Creates daily time series plots for key metrics
+# 2. Generates cumulative metric visualizations
+# 3. Performs statistical hypothesis testing (Wilcoxon Rank Sum Test)
+# 4. Calculates lift percentages between bidding strategies
+#
+# Key Metrics Analyzed:
+# - Impressions: Number of ad views
+# - Website Clicks: Number of clicks on advertisements
+# - Purchases: Number of completed transactions
+#
+# Statistical Methods:
+# - Wilcoxon Rank Sum Test (non-parametric hypothesis test)
+# - Descriptive statistics (mean, median, totals)
+#
+# Data Source: combined_data from data_cleaning.R
+#
+################################################################################
 
+# Load cleaned data from data_cleaning.R
 source("data_cleaning.R")
 
-###########################################################################
-
-# KEY METRICS #
-
-###########################################################################
-
-# DataFrame used is combined_data, from data_cleaning.R
-
-###########################################################################
-
-# DAILY KEY METRICS PLOT #
-
-###########################################################################
+################################################################################
+#                        DAILY KEY METRICS PLOTTING                            #
+################################################################################
 
 plot_key_metrics_daily <- function(data, include_daily_vars, colors = c("#ADD8E6", "#000080")) {
   plot_data <- data %>% filter(variable %in% include_daily_vars)
