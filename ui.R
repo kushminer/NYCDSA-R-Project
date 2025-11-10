@@ -1,26 +1,70 @@
+################################################################################
+#                           SHINY USER INTERFACE                               #
+################################################################################
+#
+# Purpose: Define the user interface for the A/B Testing Dashboard
+#
+# Structure:
+# - Dashboard Header: Application title
+# - Sidebar: Navigation menu with 4 tabs
+# - Body: Content for each tab (Introduction, Conversion, Key, Cost Metrics)
+#
+# UI Framework: shinydashboard (provides professional dashboard layout)
+# Visualization: Plotly (interactive) and ggplot2 (static)
+#
+################################################################################
 
-library(plotly)
-library(shiny)
-library(shinydashboard)
+# Load Required Libraries
+library(plotly)          # Interactive visualizations
+library(shiny)           # Shiny framework
+library(shinydashboard)  # Dashboard UI components
 
-# Define UI
+################################################################################
+#                          DASHBOARD PAGE STRUCTURE                            #
+################################################################################
+
+# Define UI using dashboard page layout
 ui <- dashboardPage(
-  # Header
+
+  ################################################################################
+  #                              DASHBOARD HEADER                                #
+  ################################################################################
   dashboardHeader(title = "A/B Test Dashboard"),
-  # Sidebar
+
+  ################################################################################
+  #                              SIDEBAR MENU                                    #
+  ################################################################################
   dashboardSidebar(
-    sidebarMenu(id = "tabs",
-                menuItem('Google Ads: Bidding Strategy',
-                  menuSubItem("Test Introduction", tabName = "test_introduction", icon = icon("info-circle")),
-                  menuSubItem("Conversion Metrics", tabName = "conversion_metrics", icon = icon("percent")),
-                  menuSubItem("Key Metrics", tabName = "key_metrics", icon = icon("key")),
-                  menuSubItem("Cost Metrics", tabName = "cost_metrics", icon = icon("dollar"))
-                        )
-               )
+    sidebarMenu(
+      id = "tabs",
+      # Main menu item with four sub-items for different analysis views
+      menuItem('Google Ads: Bidding Strategy',
+        # Tab 1: Project overview and methodology
+        menuSubItem("Test Introduction",
+                    tabName = "test_introduction",
+                    icon = icon("info-circle")),
+        # Tab 2: Conversion rate analysis (CTR, Purchase Rate, etc.)
+        menuSubItem("Conversion Metrics",
+                    tabName = "conversion_metrics",
+                    icon = icon("percent")),
+        # Tab 3: Raw metric analysis (Impressions, Clicks, Purchases)
+        menuSubItem("Key Metrics",
+                    tabName = "key_metrics",
+                    icon = icon("key")),
+        # Tab 4: Cost efficiency analysis (CPC, CPI, CPP)
+        menuSubItem("Cost Metrics",
+                    tabName = "cost_metrics",
+                    icon = icon("dollar"))
+      )
+    )
   ),
-  # Body
+
+  ################################################################################
+  #                            DASHBOARD BODY                                    #
+  ################################################################################
   dashboardBody(
-    # Independent Scrolling
+
+    # Custom CSS for independent scrolling of content and sidebar
     tags$style(type = "text/css", "
                 .content-wrapper {
                     overflow-y: scroll;
@@ -32,7 +76,7 @@ ui <- dashboardPage(
                 }
             "),
     tags$head(
-      # Text and Box alignment
+      # Custom CSS for text alignment and box styling
       tags$style(HTML("
                       h1 {
                         text-align: center;
@@ -51,8 +95,16 @@ ui <- dashboardPage(
                       )
                  )
     ),
+
+    ################################################################################
+    #                              TAB ITEMS                                       #
+    ################################################################################
     tabItems(
-      # Test Introductions Tab
+
+      ############################################################################
+      #                      TAB 1: TEST INTRODUCTION                            #
+      ############################################################################
+      # Provides context, methodology, and data housekeeping information
       tabItem(tabName = "test_introduction",
               # Header
               fluidRow(
@@ -98,7 +150,11 @@ ui <- dashboardPage(
               p("Win Probability takes into account factors such as historical performance and uses a Monte Carlo simulation to analyze multiple scenarios and determine the likelihood of achieving success in the future."),
               p("Through the Monte Carlo simulation, Win Probability analyzed 10,000 simulations to calculate the likelihood of success for each metric. This resulted in a percentage that indicated the probability of achieving success for each metric in the future.")
       ),
-    # Conversion Metrics Tab
+
+    ############################################################################
+    #                   TAB 2: CONVERSION METRICS                              #
+    ############################################################################
+    # Displays conversion rate analysis: CTR, Purchase Rate, Cart Completion
     tabItem(tabName = "conversion_metrics",
             # Tab Header
             fluidRow(
@@ -135,7 +191,11 @@ ui <- dashboardPage(
             p("p-value: Determined using Wilcox Rank Sum Test, indicates if difference between Average and Maximum Bidding is Significant. Uses Daily Values for Analysis"),
             p("Win Probability: The probability at which average bidding will win in the future. Uses Monte Carlo Simulation")
     ),
-    # Key Metrics
+
+    ############################################################################
+    #                      TAB 3: KEY METRICS                                  #
+    ############################################################################
+    # Displays raw metrics: Impressions, Website Clicks, Purchases
     tabItem(tabName = "key_metrics",
             # Header
             fluidRow(
@@ -171,7 +231,11 @@ ui <- dashboardPage(
             p("Lift: Percentage that Average Bidding is less or more than Maximum Bidding"),
             p("p-value: Determined using Wilcox Rank Sum Test, indicates if difference between Average and Maximum Bidding is Significant. Uses Daily Values for Analysis"),
     ),
-    # Cost Metrics
+
+    ############################################################################
+    #                       TAB 4: COST METRICS                                #
+    ############################################################################
+    # Displays cost efficiency: Spend, CPC, CPI, Cost per Purchase
     tabItem(tabName = "cost_metrics",
             fluidRow(
               # Header

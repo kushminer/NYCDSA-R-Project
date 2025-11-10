@@ -1,14 +1,40 @@
+################################################################################
+#                         NORMALITY TESTING & ANALYSIS                         #
+################################################################################
+#
+# Purpose: Determine appropriate statistical tests for A/B test analysis
+#
+# This script performs comprehensive normality testing to determine whether
+# parametric or non-parametric hypothesis tests should be used.
+#
+# Analysis Methods:
+# 1. Visual Analysis:
+#    - Histograms (distribution shape)
+#    - Q-Q Plots (quantile comparison to normal distribution)
+#    - Box Plots (outlier detection)
+#    - Density Plots (distribution smoothing)
+#
+# 2. Statistical Tests:
+#    - Shapiro-Wilk Test (tests null hypothesis of normality)
+#    - Anderson-Darling Test (goodness-of-fit to normal distribution)
+#
+# Findings:
+# - Most metrics are NOT normally distributed
+# - Exception: Website Clicks may be approximately normal
+# - Conclusion: Use Wilcoxon Rank Sum Test (non-parametric) for analysis
+#
+# Data Source: combined_data from data_cleaning.R
+#
+################################################################################
 
+# Load cleaned data from data_cleaning.R
 source("data_cleaning.R")
 
-#####################################################################################################################################
+################################################################################
+#                          VISUAL NORMALITY CHECKS                             #
+################################################################################
 
-# Visual Analysis for Normal Distribution
-
-#####################################################################################################################################
-
-
-# ----------------------------> Visual check if variables are normally distributed
+# Visual analysis helps identify distribution patterns before statistical tests
 
 # Function to create histogram plots of each variable and fill by group
 histogram_by_group <- function(data, variable) {
